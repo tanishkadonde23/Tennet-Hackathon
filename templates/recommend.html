@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Recommendations</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2c3e50; }
+        a { text-decoration: none; color: #2980b9; }
+        a:hover { text-decoration: underline; }
+        .error { color: red; }
+        table { border-collapse: collapse; margin-top: 15px; width: 60%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+    <h1>Task Recommendations</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% else %}
+        <p>Recommended tasks for worker <b>{{ worker_id }}</b>:</p>
+        <table>
+            <tr><th>Task ID</th><th>Match Score</th></tr>
+            {% for rec in recommendations %}
+            <tr>
+                <td>{{ rec.task_id }}</td>
+                <td>{{ rec.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    <p><a href="/">← Back</a></p>
+
+</body>
+</html>
